@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="mobile-web-app-capable" content="yes">
+<title>SECOND CHANCE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080808;--w:#fff;--o:#ff6a00;--r:#ff1f2d;--y:#ffd000;--d:"Anton",Impact,"Roboto Condensed",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;text-transform:uppercase;text-align:center;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(130px + env(safe-area-inset-bottom))}
+h1,h2,.d,button{font-family:var(--d);font-weight:400}
+.fit{display:block;white-space:nowrap;line-height:1.08;width:max-content;margin:0 auto;font-size:13vw}
+#clock{font-family:var(--d);font-size:clamp(34px,11vw,56px);color:var(--y);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+#date{font-size:14px;font-weight:800;letter-spacing:.18em;margin-bottom:18px}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:8% -30% 25%;background:radial-gradient(closest-side,rgba(255,70,0,.35),transparent);z-index:-1;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.fire{background:linear-gradient(180deg,var(--y),var(--o) 50%,var(--r));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,80,0,.5))}
+.tick{color:var(--y);margin-top:22px}
+.stop{color:var(--r);text-shadow:0 0 24px rgba(255,31,45,.6);margin-top:22px}
+section{padding:56px 0;border-top:3px solid var(--o)}
+.hero+section{margin-top:40px}
+.waste{font-size:clamp(20px,6vw,28px);font-weight:800;line-height:1.45}
+.why li{list-style:none;font-family:var(--d);font-size:clamp(44px,14vw,72px);line-height:1.3;border-bottom:1px solid #333}
+.why li:nth-child(1){color:var(--y)}.why li:nth-child(2){color:var(--o)}.why li:nth-child(3){color:var(--r)}
+button{display:block;width:100%;min-height:72px;border:0;border-radius:10px;font-size:40px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:4px solid var(--w);outline-offset:3px}
+.go{background:linear-gradient(90deg,var(--y),var(--o),var(--r));color:#080808;box-shadow:0 0 30px rgba(255,106,0,.55)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:22px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.bar button{max-width:484px;margin:auto}
+#focus{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:24px;overflow-y:auto}
+#focus[hidden],.bar[hidden]{display:none}
+#msg{font-size:clamp(34px,10vw,52px);line-height:1.2;max-width:480px}
+#time{font-family:var(--d);font-size:min(39vw,200px);line-height:1;font-variant-numeric:tabular-nums}
+.track{width:100%;max-width:480px;height:12px;background:#222;border-radius:6px;overflow:hidden}
+#fill{height:100%;background:linear-gradient(90deg,var(--y),var(--r));transform-origin:left;transform:scaleX(0)}
+#reset{max-width:480px;background:transparent;color:var(--w);border:2px solid var(--w)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div id="clock">--:--:--</div>
+  <div id="date"></div>
+
+  <div class="hero">
+    <h2><span class="fit" data-max="52">YOUR LIFE.</span><span class="fit">YOUR RESPONSIBILITY.</span></h2>
+    <h1><span class="fit fire">SECOND</span><span class="fit fire">CHANCE.</span></h1>
+    <h2 class="tick"><span class="fit">THE CLOCK IS</span><span class="fit">TICKING.</span></h2>
+    <h2 class="stop"><span class="fit">STOP SCROLLING.</span></h2>
+    <h2><span class="fit">START BUILDING.</span></h2>
+  </div>
+
+  <section><p class="waste">You have already wasted enough time. Don't sacrifice another day.</p></section>
+
+  <section>
+    <h2><span class="fit">REMEMBER YOUR WHY</span></h2>
+    <ul class="why"><li>Your family.</li><li>Your career.</li><li>Your health.</li><li>Your future.</li></ul>
+  </section>
+
+  <section><h2 class="fire"><span class="fit">DISCIPLINE</span><span class="fit">OVER</span><span class="fit">DISTRACTION.</span></h2></section>
+
+  <section><h2><span class="fit">ONE LIFE.</span><span class="fit" style="color:var(--o)">ONE MORE CHANCE.</span></h2></section>
+</main>
+
+<div class="bar" id="bar"><button class="go" id="start">START NOW</button></div>
+
+<div id="focus" role="dialog" aria-label="Focus timer" hidden>
+  <p id="msg" class="d">25 MINUTES OF FOCUS. NO EXCUSES.</p>
+  <div id="time" role="timer">25:00</div>
+  <div class="track"><div id="fill"></div></div>
+  <button id="reset">RESET</button>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const LENGTH = 25 * 60 * 1000, KEY = "secondChanceEnd";
+  const MESSAGE = "25 MINUTES OF FOCUS. NO EXCUSES.";
+  let end = 0, timer = 0, lock = null;
+
+  // Storage keeps the countdown alive if a redirect reloads the page
+  const save = v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} };
+  const load = () => { try { return Number(localStorage.getItem(KEY)) || 0; } catch (e) { return 0; } };
+
+  function clock() {
+    const n = new Date();
+    $("clock").textContent = n.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    $("date").textContent = n.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  }
+
+  async function awake() {
+    try { lock = await navigator.wakeLock.request("screen"); } catch (e) {}
+  }
+
+  function tick() {
+    const left = Math.max(0, end - Date.now());
+    const s = Math.ceil(left / 1000);
+    $("time").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    $("fill").style.transform = "scaleX(" + (1 - left / LENGTH) + ")";
+    if (!left) {
+      clearInterval(timer);
+      $("msg").textContent = "SESSION COMPLETE. KEEP BUILDING.";
+      if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+      if (lock) lock.release().catch(() => {});
+    }
+  }
+
+  function show() {
+    $("msg").textContent = MESSAGE;
+    $("focus").hidden = false;
+    $("bar").hidden = true;
+    document.body.style.overflow = "hidden";
+    clearInterval(timer);
+    timer = setInterval(tick, 250);
+    tick();
+    awake();
+  }
+
+  $("start").onclick = () => { end = Date.now() + LENGTH; save(end); show(); };
+
+  $("reset").onclick = () => {
+    clearInterval(timer);
+    save(0);
+    if (lock) lock.release().catch(() => {});
+    $("focus").hidden = true;
+    $("bar").hidden = false;
+    document.body.style.overflow = "";
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !$("focus").hidden && end > Date.now()) { tick(); awake(); }
+  });
+
+  // Scale each headline line to fill the screen width
+  function fit() {
+    const width = document.querySelector("main").clientWidth - 36;
+    document.querySelectorAll(".fit").forEach(el => {
+      el.style.fontSize = "100px";
+      const size = 100 * width / el.offsetWidth * 0.98;
+      el.style.fontSize = Math.min(size, Number(el.dataset.max) || 140) + "px";
+    });
+  }
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener("resize", fit);
+
+  clock();
+  setInterval(clock, 1000);
+  end = load();
+  if (end > Date.now()) show();
+})();
+</script>
+</body>
+</html>
